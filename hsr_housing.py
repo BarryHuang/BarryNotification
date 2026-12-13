@@ -555,7 +555,8 @@ def build_message(stats, new_sales, baseline, fresh):
         for d in new_sales:
             g[(d["站"], d["房"])].append(d)
         for (station, room), v in sorted(g.items(),
-                                         key=lambda kv: -max(x["日"] for x in kv[1])):
+                                         key=lambda kv: max(x["日"] for x in kv[1]),
+                                         reverse=True):
             ups = sorted(x["單價"] for x in v)
             rng = ("%.0f–%.0f" % (ups[0], ups[-1])) if len(ups) > 1 else ("%.1f" % ups[0])
             lines.append("· %s %s｜%d房 ×%d  %s萬/坪"
